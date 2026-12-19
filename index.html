@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Areesh Alam, software engineer</title>
+<meta name="claude:search" content="A personal portfolio site for a Sydney software engineer, with short case studies of a video social network and an AI study planner, recommendations, a page of talks and posts, and a gallery of course certificates. Visitors scan screenshots, diagrams, logos and short cards, and follow links to code, packages, articles and videos. Bright orange bands over a dark page, with a light mode toggle. Also called a developer portfolio or personal website.">
+<meta name="description" content="Areesh Alam is a self-taught full-stack software engineer in Sydney who builds web and mobile apps, APIs and cloud infrastructure.">
+<meta property="og:title" content="Areesh Alam, software engineer">
+<meta property="og:description" content="Self-taught full-stack software engineer in Sydney. Builder of BEGENONE and Neurotec.">
+<meta property="og:image" content="https://areeshalam.github.io/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="artifact-thumbnail" href="img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+{ const r=document.documentElement; let t=null; try{t=localStorage.getItem('aa-theme')}catch(e){}
+  if(t) r.dataset.theme=t; else if(!r.dataset.theme) r.dataset.theme='dark'; }
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdfa,#12100e);--ink:light-dark(#18120d,#f4eee7);--mute:light-dark(#665b52,#aca197);--line:light-dark(#ebe3da,#2a2420);--line2:light-dark(#d9cbbd,#3f362e);--card:light-dark(#f8f3ed,#1b1815);--card2:light-dark(#ffffff,#211a14);--acc:light-dark(#b0420b,#ff9147);--onor:#1d1108;--hd:'Outfit',ui-sans-serif,system-ui,sans-serif;--orange:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.38),transparent 46%),radial-gradient(90% 120% at 0% 100%,rgba(205,82,18,.30),transparent 58%),linear-gradient(120deg,#ffd25c 0%,#ffb256 45%,#ff9450 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--hd);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,34px)}h3{font-size:20px}
+p{margin:0 0 14px}a{color:var(--acc);text-underline-offset:3px}strong{color:var(--ink);font-weight:600}
+img{display:block;max-width:100%;height:auto}[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.mute{color:var(--mute)}.sm{font-size:15px}
+.band{padding:clamp(48px,6vw,76px) 0;border-top:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:22px}
+.sh p{margin:6px 0 0;color:var(--mute);width:100%}
+.scroll{overflow-x:auto;scrollbar-width:none}
+.lc{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
+.lc:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.5)}
+.lc:focus-visible,.chip-link:focus-visible,.btn:focus-visible,.thumb:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.go{color:var(--acc);font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center;margin-top:auto;text-decoration:none}
+.go i,.chip-link i{font-style:normal}
+.lc:hover .go{text-decoration:underline;text-underline-offset:4px}
+.chip-link{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:7px 13px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.chip-link:hover{border-color:var(--acc);color:var(--acc)}
+code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.92em}
+.pf{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);background:var(--card2)}
+.pf::before,.dot{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.pf-linkedin{--c:#0a66c2}.pf-instagram{--c:#e1306c}.pf-youtube{--c:#ff1f3d}.pf-medium{--c:var(--ink)}.pf-npm{--c:#cb3837}
+.lg{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.lgi{width:54px;height:54px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.06),0 8px 18px -12px rgba(0,0,0,.6)}
+.lgi img{width:30px;height:30px;object-fit:contain}
+.lgn{font-size:13px;color:var(--mute);line-height:1.25}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{font-family:var(--hd);font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{color:var(--mute);text-decoration:none;padding:10px 11px;border-radius:10px;font-size:15px;font-weight:500;white-space:nowrap}
+.nav a:hover,.nav a[aria-current]{color:var(--ink);background:var(--card)}
+.nav .s{display:none}
+.tbtn{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:8px;gap:0 8px}.brand{font-size:18px;margin-right:auto}.nav{order:3;width:100%;margin:0 -7px;padding-bottom:4px;justify-content:space-between}.nav a{padding:10px 6px;font-size:14px}.nav .l{display:none}.nav .s{display:inline}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home">Areesh Alam</a>
+    <nav class="nav scroll" aria-label="Main">
+      <a href="#home">Work</a>
+      <a href="#begenone">BEGENONE</a>
+      <a href="#neurotec">Neurotec</a>
+      <a href="#posts">Posts</a>
+      <a href="#certificates"><span class="l">Certificates</span><span class="s">Certs</span></a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="tbtn" id="theme" type="button" aria-label="Switch between dark and light mode">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="view" data-view="home">
+<style>
+.hero{background:var(--orange);color:var(--onor)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:center;padding-top:clamp(44px,6vw,80px);padding-bottom:clamp(44px,6vw,80px)}
+.hero .kick{font-weight:600;font-size:16px;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;margin-bottom:18px}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:40ch;margin-bottom:26px}
+.hero .ph{justify-self:end;width:min(100%,380px);aspect-ratio:1;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,20,0,.55)}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid currentColor;color:inherit}
+.btn.solid{background:var(--onor);color:#fff3e6;border-color:var(--onor)}
+.btn:hover{background:rgba(29,17,8,.1)}.btn.solid:hover{background:#3a2414}
+.hero .mail{margin-top:18px;font-size:15px;font-weight:500}.hero .mail a{color:var(--onor)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .ph{justify-self:start;width:min(56%,240px);order:-1;border-radius:24px}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kick">Software engineer, Sydney</div>
+      <h1>I build whole products.</h1>
+      <p class="lead">Web and mobile apps, the APIs behind them and the cloud they run on. Self-taught since 2021.</p>
+      <div class="btns">
+        <a class="btn solid" href="#work">See my work &#8595;</a>
+        <a class="btn" href="https://github.com/areeshalam" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <a class="btn" href="https://www.linkedin.com/in/areeshalam21" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+        <a class="btn resume" href="Areesh-Alam-Resume.pdf" target="_blank" rel="noopener" hidden>Resume &#8599;</a>
+      </div>
+      <div class="mail">Email: <a href="mailto:areeshalam2@gmail.com">areeshalam2@gmail.com</a></div>
+    </div>
+    <div class="ph"><img src="img/headshot.jpg" alt="Portrait of Areesh Alam" width="480" height="480"></div>
+  </div>
+</section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-top:28px}
+.fig{padding:18px 20px}
+.fig b.n{display:block;font-family:var(--hd);font-weight:600;font-size:clamp(30px,3.4vw,42px);line-height:1;color:var(--acc)}
+.fig span{font-size:15px;color:var(--mute);line-height:1.4}
+@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="wrap">
+  <div class="figs">
+    <a class="fig lc" href="https://github.com/WereformCorp" target="_blank" rel="noopener noreferrer"><b class="n">150,000+</b><span>lines of code in BEGENONE, mostly mine</span><b class="go">GitHub <i>&#8599;</i></b></a>
+    <a class="fig lc" href="https://github.com/WereformCorp/architectural-diagrams" target="_blank" rel="noopener noreferrer"><b class="n">8</b><span>microservices on AWS</span><b class="go">Diagrams <i>&#8599;</i></b></a>
+    <a class="fig lc" href="https://www.npmjs.com/~areeshalam" target="_blank" rel="noopener noreferrer"><b class="n">6</b><span>packages on npm</span><b class="go">npm <i>&#8599;</i></b></a>
+    <a class="fig lc" href="https://medium.com/wereform" target="_blank" rel="noopener noreferrer"><b class="n">20</b><span>articles on Medium</span><b class="go">Medium <i>&#8599;</i></b></a>
+  </div>
+</div>
+
+<style>
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.6vw,28px)}
+.proj{padding:0;overflow:hidden;border-radius:22px;gap:0}
+.proj .shot{aspect-ratio:16/8.5;overflow:hidden;border-bottom:1px solid var(--line);background:#1c1a18}
+.proj .shot img{width:100%;height:100%;object-fit:cover}
+.proj .shot.lt{background:#eef1fb}.proj .shot.lt img{object-fit:contain}
+.proj .tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj h3{font-size:26px}
+.proj p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink)}
+.pill{align-self:flex-start;margin-top:6px;padding:9px 16px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+@media(max-width:820px){.work{grid-template-columns:1fr}}
+</style>
+<section class="band" id="work" style="border-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>Work</h2></div>
+    <div class="work">
+      <a class="proj lc" href="#begenone">
+        <div class="shot"><img src="img/clipz.jpg" alt="BEGENONE launch slide showing ClipZ, the short video player with comments"></div>
+        <div class="tx">
+          <h3>BEGENONE</h3>
+          <p>A video social network. Web, mobile and eight backend services.</p>
+          <div class="tags"><span>Node.js</span><span>React</span><span>React Native</span><span>AWS</span><span>Stripe</span></div>
+          <b class="go pill">Case study <i>&#8594;</i></b>
+        </div>
+      </a>
+      <a class="proj lc" href="#neurotec">
+        <div class="shot lt"><img src="img/neurotec-hero.jpg" alt="Neurotec landing page headline: Stop rereading, start passing"></div>
+        <div class="tx">
+          <h3>Neurotec</h3>
+          <p>An AI study planner that tests you before you move on. Live in beta.</p>
+          <div class="tags"><span>Next.js</span><span>TypeScript</span><span>OpenAI</span><span>Stripe</span></div>
+          <b class="go pill">Case study <i>&#8594;</i></b>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rec{margin:0;display:flex;flex-direction:column;gap:16px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;position:relative}
+.rec blockquote{margin:0;font-size:17px;line-height:1.55;padding-top:18px}
+.rec blockquote::before{content:"\201C";position:absolute;top:6px;left:20px;font-family:var(--hd);font-size:54px;line-height:1;color:var(--acc)}
+.rec figcaption{display:flex;align-items:center;gap:12px}
+.rec figcaption img{width:44px;height:44px;border-radius:50%}
+.rec b{display:block;font-weight:600;font-size:15px}.rec small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:820px){.recs{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><h2>What people say</h2><a class="chip-link" href="https://www.linkedin.com/in/areeshalam21/details/recommendations/" target="_blank" rel="noopener noreferrer">All on LinkedIn <i>&#8599;</i></a></div>
+    <div class="recs"><figure class="rec"><blockquote>He consistently delivers clean, scalable, and efficient code while ensuring projects are completed on time and to the highest standards.</blockquote><figcaption><img src="img/av-omar.svg" alt="" width="44" height="44"><span><b>Omar Alkhateeb</b><small>Teammate, full stack developer</small></span></figcaption></figure><figure class="rec"><blockquote>He approaches challenges proactively and works well both independently and as part of a team.</blockquote><figcaption><img src="img/av-noumana.svg" alt="" width="44" height="44"><span><b>Noumana Ahmad</b><small>Client</small></span></figcaption></figure><figure class="rec"><blockquote>Areesh demonstrates a strong understanding of both front-end and back-end technologies.</blockquote><figcaption><img src="img/av-mubariz.svg" alt="" width="44" height="44"><span><b>Mubariz Mahmood</b><small>Senior colleague</small></span></figcaption></figure><figure class="rec"><blockquote>I highly recommend Areesh for his attention to detail and communication skills always showing initiative to ensure the best possible outcomes</blockquote><figcaption><img src="img/av-arif.svg" alt="" width="44" height="44"><span><b>Arifhusen Khilji</b><small>Senior colleague</small></span></figcaption></figure></div>
+  </div>
+</section>
+
+<style>
+.pkgs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:30px 0 14px}.sub h3{font-size:18px}
+.pkg{padding:14px 16px;gap:4px}
+.pkg code{font-weight:600;font-size:14px;color:var(--ink)}
+.pkg span{font-size:14px;color:var(--mute)}
+.pkg .go{font-size:14px;padding-top:4px}
+.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.repo{padding:16px 18px;gap:4px}
+.repo b.t{font-family:var(--hd);font-weight:600;font-size:17px}
+.repo span{color:var(--mute);font-size:15px}
+.repo .go{font-size:14px;padding-top:4px}
+.prior{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.prior div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.prior small{display:block;color:var(--acc);font-weight:600;font-size:14px;margin-bottom:6px}
+.prior b{display:block;font-family:var(--hd);font-weight:600;font-size:17px;line-height:1.25}
+.prior span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+@media(max-width:1000px){.pkgs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.repos,.prior{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pkgs{grid-template-columns:repeat(2,minmax(0,1fr))}.repos,.prior{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><h2>Code you can read</h2><a class="chip-link" href="https://github.com/orgs/WereformCorp/repositories" target="_blank" rel="noopener noreferrer">All repositories <i>&#8599;</i></a></div>
+    <div class="repos">
+      <a class="repo lc" href="https://github.com/WereformCorp/architectural-diagrams" target="_blank" rel="noopener noreferrer"><b class="t">architectural-diagrams</b><span>16 system diagrams</span><b class="go">View <i>&#8599;</i></b></a>
+      <a class="repo lc" href="https://github.com/WereformCorp/begenone_aws" target="_blank" rel="noopener noreferrer"><b class="t">begenone_aws</b><span>S3 multipart uploads</span><b class="go">View <i>&#8599;</i></b></a>
+      <a class="repo lc" href="https://github.com/WereformCorp/begenone_subscription" target="_blank" rel="noopener noreferrer"><b class="t">begenone_subscription</b><span>Stripe payments</span><b class="go">View <i>&#8599;</i></b></a>
+      <a class="repo lc" href="https://github.com/WereformCorp/begenone_auth" target="_blank" rel="noopener noreferrer"><b class="t">begenone_auth</b><span>Auth and roles</span><b class="go">View <i>&#8599;</i></b></a>
+      <a class="repo lc" href="https://github.com/WereformCorp/shell" target="_blank" rel="noopener noreferrer"><b class="t">shell</b><span>Microfrontend host</span><b class="go">View <i>&#8599;</i></b></a>
+      <a class="repo lc" href="https://github.com/WereformCorp/api-test-kit" target="_blank" rel="noopener noreferrer"><b class="t">api-test-kit</b><span>Integration tests</span><b class="go">View <i>&#8599;</i></b></a>
+    </div>
+    <div class="sub"><h3>Published on npm</h3><a class="chip-link" href="#posts-packages">Launch posts <i>&#8594;</i></a></div>
+    <div class="pkgs"><a class="pkg lc" href="https://www.npmjs.com/package/@wereform/pkgm-api" target="_blank" rel="noopener noreferrer"><code>pkgm-api</code><span>API client</span><b class="go">npm <i>&#8599;</i></b></a><a class="pkg lc" href="https://www.npmjs.com/package/@wereform/pkgm-video" target="_blank" rel="noopener noreferrer"><code>pkgm-video</code><span>Video UI</span><b class="go">npm <i>&#8599;</i></b></a><a class="pkg lc" href="https://www.npmjs.com/package/@wereform/pkgm-channel" target="_blank" rel="noopener noreferrer"><code>pkgm-channel</code><span>Channel UI</span><b class="go">npm <i>&#8599;</i></b></a><a class="pkg lc" href="https://www.npmjs.com/package/@wereform/pkgm-shared" target="_blank" rel="noopener noreferrer"><code>pkgm-shared</code><span>Shared UI</span><b class="go">npm <i>&#8599;</i></b></a><a class="pkg lc" href="https://www.npmjs.com/package/@wereform/pkgm-settings" target="_blank" rel="noopener noreferrer"><code>pkgm-settings</code><span>Settings UI</span><b class="go">npm <i>&#8599;</i></b></a><a class="pkg lc" href="https://www.npmjs.com/package/@wereform/pkgm-wire" target="_blank" rel="noopener noreferrer"><code>pkgm-wire</code><span>Wires UI</span><b class="go">npm <i>&#8599;</i></b></a></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><h2>Before BEGENONE</h2></div>
+    <div class="prior">
+      <div><small>2025 to 2026</small><b>WordPress Site Manager</b><span>Global Vaddo Charity. Page load cut from 3.4s to 2.1s.</span></div>
+      <div><small>2022 to 2023</small><b>E-Commerce Developer</b><span>RotFalken, Germany, remote. Built their first online store.</span></div>
+      <div><small>2021 to 2022</small><b>Client and Technical Support</b><span>Trusted Digital Marketing, UK, remote. Halved resolution time.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.stackband{padding:clamp(52px,7vw,88px) 0;background:radial-gradient(70% 60% at 0% 0%,rgba(255,140,60,.17),transparent 60%),radial-gradient(60% 70% at 100% 100%,rgba(255,200,90,.10),transparent 62%),#17110c}
+:root[data-theme=light] .stackband{background:radial-gradient(70% 60% at 0% 0%,rgba(255,160,80,.30),transparent 60%),radial-gradient(60% 70% at 100% 100%,rgba(255,210,110,.30),transparent 62%),#fff6ec}
+.grps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grp{background:var(--card2);border:1px solid var(--line2);border-radius:18px;padding:20px 18px 18px;box-shadow:0 18px 40px -30px rgba(0,0,0,.6)}
+.grp h3{font-size:16px;margin-bottom:16px}
+.lgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+.xtra{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.xtra span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mute)}
+.fast{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.fast p{margin:0;font-weight:500}
+@media(max-width:1000px){.grps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grps{grid-template-columns:1fr}}
+</style>
+<section class="stackband">
+  <div class="wrap">
+    <div class="sh"><h2>What I work with</h2></div>
+    <div class="grps"><div class="grp"><h3>Languages</h3><div class="lgs"><div class="lg"><span class="lgi"><img src="img/logos/javascript.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">JavaScript</span></div><div class="lg"><span class="lgi"><img src="img/logos/typescript.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">TypeScript</span></div><div class="lg"><span class="lgi"><img src="img/logos/python.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Python</span></div><div class="lg"><span class="lgi"><img src="img/logos/c.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">C</span></div><div class="lg"><span class="lgi"><img src="img/logos/cplusplus.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">C++</span></div><div class="lg"><span class="lgi"><img src="img/logos/bash.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Bash</span></div><div class="lg"><span class="lgi"><img src="img/logos/html5.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">HTML</span></div><div class="lg"><span class="lgi"><img src="img/logos/css3.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">CSS</span></div></div></div><div class="grp"><h3>Frontend and mobile</h3><div class="lgs"><div class="lg"><span class="lgi"><img src="img/logos/react.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">React</span></div><div class="lg"><span class="lgi"><img src="img/logos/nextjs.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Next.js</span></div><div class="lg"><span class="lgi"><img src="img/logos/react.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">React Native</span></div><div class="lg"><span class="lgi"><img src="img/logos/expo.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Expo</span></div><div class="lg"><span class="lgi"><img src="img/logos/reactrouter.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">React Router</span></div><div class="lg"><span class="lgi"><img src="img/logos/reactquery.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">TanStack Query</span></div><div class="lg"><span class="lgi"><img src="img/logos/webpack.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Webpack</span></div><div class="lg"><span class="lgi"><img src="img/logos/sass.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Sass</span></div></div><div class="xtra"><span>Microfrontends</span></div></div><div class="grp"><h3>Backend and data</h3><div class="lgs"><div class="lg"><span class="lgi"><img src="img/logos/nodejs.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Node.js</span></div><div class="lg"><span class="lgi"><img src="img/logos/express.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Express</span></div><div class="lg"><span class="lgi"><img src="img/logos/mongodb.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">MongoDB</span></div><div class="lg"><span class="lgi"><img src="img/logos/mongoose.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Mongoose</span></div><div class="lg"><span class="lgi"><img src="img/logos/postgresql.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">PostgreSQL</span></div><div class="lg"><span class="lgi"><img src="img/logos/mysql.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">MySQL</span></div><div class="lg"><span class="lgi"><img src="img/logos/stripe.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Stripe</span></div><div class="lg"><span class="lgi"><img src="img/logos/jsonwebtokens.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">JWT</span></div></div><div class="xtra"><span>OpenAI API</span><span>Machine learning</span><span>Microservices</span></div></div><div class="grp"><h3>Cloud and DevOps</h3><div class="lgs"><div class="lg"><span class="lgi"><img src="img/logos/amazonwebservices.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">AWS</span></div><div class="lg"><span class="lgi"><img src="img/logos/docker.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Docker</span></div><div class="lg"><span class="lgi"><img src="img/logos/kubernetes.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Kubernetes</span></div><div class="lg"><span class="lgi"><img src="img/logos/githubactions.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">GitHub Actions</span></div><div class="lg"><span class="lgi"><img src="img/logos/linux.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Linux</span></div><div class="lg"><span class="lgi"><img src="img/logos/pnpm.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">PNPM</span></div><div class="lg"><span class="lgi"><img src="img/logos/turbo.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Turborepo</span></div><div class="lg"><span class="lgi"><img src="img/logos/git.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Git</span></div></div></div><div class="grp"><h3>Security and testing</h3><div class="lgs"><div class="lg"><span class="lgi"><img src="img/logos/jest.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Jest</span></div><div class="lg"><span class="lgi"><img src="img/logos/postman.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Postman</span></div><div class="lg"><span class="lgi"><img src="img/logos/wireshark.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Wireshark</span></div><div class="lg"><span class="lgi"><img src="img/logos/splunk.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Splunk</span></div><div class="lg"><span class="lgi"><img src="img/logos/pfsense.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">pfSense</span></div><div class="lg"><span class="lgi"><img src="img/logos/github.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">GitHub</span></div><div class="lg"><span class="lgi"><img src="img/logos/jira.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Jira</span></div><div class="lg"><span class="lgi"><img src="img/logos/confluence.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Confluence</span></div></div><div class="xtra"><span>Nmap</span><span>Incident response</span></div></div><div class="grp"><h3>Design and video</h3><div class="lgs"><div class="lg"><span class="lgi"><img src="img/logos/figma.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Figma</span></div><div class="lg"><span class="lgi"><img src="img/logos/photoshop.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Photoshop</span></div><div class="lg"><span class="lgi"><img src="img/logos/illustrator.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Illustrator</span></div><div class="lg"><span class="lgi"><img src="img/logos/premierepro.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Premiere Pro</span></div><div class="lg"><span class="lgi"><img src="img/logos/aftereffects.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">After Effects</span></div><div class="lg"><span class="lgi"><img src="img/logos/blender.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Blender</span></div><div class="lg"><span class="lgi"><img src="img/logos/davinciresolve.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">DaVinci Resolve</span></div></div></div></div>
+    <div class="fast">
+      <p>New language or tool? I pick them up fast, and I do my best work under pressure.</p>
+      <a class="chip-link" href="#certificates">Course certificates <i>&#8594;</i></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ================= shared case-study styles ================= -->
+<style>
+.cs-head{padding-top:clamp(36px,6vw,68px);padding-bottom:26px}
+.back{display:inline-block;font-size:15px;font-weight:500;margin-bottom:16px;text-decoration:none}
+.cs-head h1{font-size:clamp(40px,6vw,64px);margin-bottom:12px}
+.cs-head .lead{font-size:clamp(18px,1.8vw,21px);max-width:52ch;color:var(--mute);margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:14px 18px 14px 0}
+.facts dt{font-size:14px;color:var(--mute);margin-bottom:2px}
+.facts dd{margin:0;font-weight:600;font-size:16px}
+.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.hl div{border-radius:16px;padding:16px 18px;background:linear-gradient(160deg,rgba(255,150,70,.20),rgba(255,150,70,.04) 70%);border:1px solid rgba(255,150,70,.36)}
+.hl b{display:block;font-family:var(--hd);font-weight:600;font-size:30px;line-height:1;color:var(--acc)}
+.hl span{font-size:15px;color:var(--mute)}
+@media(max-width:820px){.facts,.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure{margin:0}
+figure.wide{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+figcaption{font-size:14px;color:var(--mute);padding:10px 4px 0}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,52px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.feat b{display:block;font-family:var(--hd);font-weight:600;font-size:17px;margin-bottom:2px}
+.feat span{font-size:14px;color:var(--mute);display:block;line-height:1.4}
+@media(max-width:1000px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.diag{background:#f6f6f8;border-radius:16px;padding:10px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.flow div{position:relative;padding:18px 20px;border:1px solid var(--line);background:var(--card)}
+.flow div:first-child{border-radius:16px 0 0 16px}.flow div:last-child{border-radius:0 16px 16px 0}
+.flow div+div{border-left:0}
+.flow div::after{content:"";position:absolute;right:-9px;top:24px;width:16px;height:16px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg);z-index:1}
+.flow div:last-child::after{display:none}
+.flow b{display:block;font-family:var(--hd);font-weight:600;font-size:17px;margin-bottom:4px;color:var(--acc)}
+.flow span{font-size:15px;color:var(--mute);display:block;line-height:1.45}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.flow div,.flow div:first-child,.flow div:last-child{border-radius:0}.flow div:first-child{border-radius:16px 16px 0 0}.flow div:last-child{border-radius:0 0 16px 16px}.flow div+div{border-left:1px solid var(--line);border-top:0}.flow div::after{right:auto;left:28px;top:auto;bottom:-9px;transform:rotate(135deg)}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#1d1108}
+.tpanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;font-size:17px;line-height:1.6;min-height:120px}
+.tpanel p{margin:0}
+.tpanel strong{color:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.car{position:relative}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(78%,520px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:22px 24px}
+.slide small{display:block;color:var(--acc);font-weight:600;font-size:14px;margin-bottom:8px}
+.slide h3{font-size:21px;margin-bottom:8px}
+.slide p{margin:0;color:var(--mute)}
+.carnav{display:flex;gap:8px;align-items:center;margin-top:14px}
+.carnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font-size:18px;cursor:pointer}
+.carnav button:disabled{opacity:.35;cursor:default}
+.carnav span{font-size:14px;color:var(--mute);margin-left:6px}
+.vid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center;padding:14px}
+.vid img{border-radius:10px}
+.vid h3{font-size:18px;margin-bottom:4px}
+.vid span{color:var(--mute);font-size:15px;display:block;margin-bottom:6px}
+@media(max-width:560px){.vid{grid-template-columns:1fr}}
+.cmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.cmg h3{font-size:16px;margin-bottom:10px}
+.cml{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.cmap{grid-template-columns:1fr}}
+.lrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+@media(max-width:620px){.lrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ticks{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.ticks li{display:flex;gap:10px;align-items:baseline}
+.ticks li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--acc);transform:translateY(-2px)}
+</style>
+
+<!-- ================= BEGENONE ================= -->
+<div class="view" data-view="begenone" hidden>
+<div class="wrap cs-head">
+  <a class="back" href="#home">&#8592; All work</a>
+  <h1>BEGENONE</h1>
+  <p class="lead">A video social network for creators. It grew from a Node.js monolith into eight services on AWS.</p>
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Founder and lead engineer</dd></div>
+    <div><dt>Team</dt><dd>Me and two developers</dd></div>
+    <div><dt>Built</dt><dd>2023 to 2026</dd></div>
+    <div><dt>Status</dt><dd>Paused</dd></div>
+  </dl>
+  <div class="hl">
+    <div><b>150k+</b><span>lines of code, mostly mine</span></div>
+    <div><b>8</b><span>backend services</span></div>
+    <div><b>6</b><span>npm packages</span></div>
+    <div><b>16</b><span>architecture diagrams</span></div>
+  </div>
+</div>
+<div class="wrap">
+  <figure class="wide"><img src="img/begenone-app.jpg" alt="BEGENONE web app: left sidebar with Lock Screen, Clipz, Playlist, Channels, Wires and Settings, a search bar and an early access banner" width="1600" height="536"></figure>
+  <figcaption>The web app in February 2025, saved by the Wayback Machine.</figcaption>
+</div>
+
+<section class="band" style="margin-top:36px">
+  <div class="wrap">
+    <div class="sh"><h2>What it does</h2></div>
+    <div class="feat">
+      <div><b>Channels</b><span>Many per account</span></div>
+      <div><b>Video</b><span>Upload, playback, feeds</span></div>
+      <div><b>Wires</b><span>Short text posts</span></div>
+      <div><b>Subscriptions</b><span>Paid plans, Stripe</span></div>
+      <div><b>Search</b><span>Its own service</span></div>
+      <div><b>Mobile</b><span>iOS and Android</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <div class="sh"><h2>How it's built</h2></div>
+      <div class="tabs" role="tablist" aria-label="Parts of BEGENONE" data-tabs="b">
+        <button type="button" role="tab" aria-selected="true" aria-controls="tb-1">Backend</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tb-2">Web</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tb-3">Mobile</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tb-4">Auth</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tb-5">Shipping</button>
+      </div>
+      <div class="tpanel" role="tabpanel" id="tb-1"><p><strong>Eight Node.js and Express services</strong>, each in its own <strong>Docker</strong> container on <strong>ECS Fargate</strong> behind a load balancer. MongoDB for data.</p></div>
+      <div class="tpanel" role="tabpanel" id="tb-2" hidden><p><strong>React microfrontends</strong> with <strong>Webpack Module Federation</strong>. A host shell loads apps that each deploy on their own.</p></div>
+      <div class="tpanel" role="tabpanel" id="tb-3" hidden><p><strong>React Native and Expo</strong> in a <strong>PNPM and Turborepo</strong> monorepo, sharing <a href="#posts-packages">six npm packages</a>.</p></div>
+      <div class="tpanel" role="tabpanel" id="tb-4" hidden><p><strong>JWT</strong> in httpOnly cookies across subdomains, <strong>hashed one-time codes</strong> for email verification, and <strong>role-based access</strong>.</p></div>
+      <div class="tpanel" role="tabpanel" id="tb-5" hidden><p><strong>GitHub Actions</strong> builds and pushes a Docker image for any service when a commit asks for it.</p></div>
+    </div>
+    <figure>
+      <div class="diag"><img src="img/arch-overview.png" alt="Diagram: in production, begenone.com subdomains route through an Application Load Balancer to target groups for video, auth, wire, AWS, user and channel ECS services; a development environment mirrors this on localhost" width="2000" height="1126"></div>
+      <figcaption>Service map, production and development. <a href="https://github.com/WereformCorp/architectural-diagrams" target="_blank" rel="noopener noreferrer">All 16 diagrams &#8599;</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><h2>Uploads go straight to S3</h2><p>My servers only sign the parts. Big videos never pass through them.</p></div>
+    <div class="flow">
+      <div><b>Start</b><span>Get an upload ID and key</span></div>
+      <div><b>Sign</b><span>A presigned URL per chunk</span></div>
+      <div><b>Upload</b><span>Browser to S3, chunk by chunk</span></div>
+      <div><b>Finish</b><span>S3 assembles the file</span></div>
+    </div>
+    <div class="links">
+      <a class="chip-link" href="https://github.com/WereformCorp/begenone_aws" target="_blank" rel="noopener noreferrer"><code>begenone_aws</code> <i>&#8599;</i></a>
+      <a class="chip-link" href="https://medium.com/wereform/why-i-switched-to-s3-multipart-uploads-for-video-in-a-microservice-architecture-bae64d66f327" target="_blank" rel="noopener noreferrer">Why multipart <i>&#8599;</i></a>
+      <a class="chip-link" href="https://medium.com/code-sense/my-s3-multipart-upload-was-lying-to-me-heres-how-i-caught-it-53eb27f065b0" target="_blank" rel="noopener noreferrer">The bug hunt <i>&#8599;</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <div class="sh"><h2>Payments</h2></div>
+      <div class="tpanel"><p><strong>Stripe Checkout</strong> for creator plans. Every webhook's <strong>signature is verified</strong> before a subscription changes.</p></div>
+      <div class="links">
+        <a class="chip-link" href="https://github.com/WereformCorp/begenone_subscription" target="_blank" rel="noopener noreferrer"><code>begenone_subscription</code> <i>&#8599;</i></a>
+        <a class="chip-link" href="https://medium.com/wereform/designing-a-subscription-based-access-system-end-to-end-36fb207b3394" target="_blank" rel="noopener noreferrer">Write-up <i>&#8599;</i></a>
+      </div>
+    </div>
+    <figure>
+      <div class="diag"><img src="img/arch-request-flow.jpg" alt="Sequence diagram of a production request: browser, DNS, load balancer, auth, user, channel, video and AWS services, S3 and the database, ending in a multipart upload" width="2200" height="1481"></div>
+      <figcaption>One request, login to finished upload. <a href="https://github.com/WereformCorp/architectural-diagrams/tree/main/high_level/environment_flow/prod_environment_flow" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="begenone-code">
+  <div class="wrap">
+    <div class="sh"><h2>Read the code</h2></div>
+    <div class="cmap"><div class="cmg"><h3>Backend services</h3><div class="cml"><a class="chip-link" href="https://github.com/WereformCorp/begenone_auth" target="_blank" rel="noopener noreferrer"><code>begenone_auth</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone_user" target="_blank" rel="noopener noreferrer"><code>begenone_user</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone_channel" target="_blank" rel="noopener noreferrer"><code>begenone_channel</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone_search" target="_blank" rel="noopener noreferrer"><code>begenone_search</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone_wire" target="_blank" rel="noopener noreferrer"><code>begenone_wire</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone_subscription" target="_blank" rel="noopener noreferrer"><code>begenone_subscription</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone_aws" target="_blank" rel="noopener noreferrer"><code>begenone_aws</code> <i>&#8599;</i></a></div></div><div class="cmg"><h3>Web app</h3><div class="cml"><a class="chip-link" href="https://github.com/WereformCorp/shell" target="_blank" rel="noopener noreferrer"><code>shell</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/mfe_channel" target="_blank" rel="noopener noreferrer"><code>mfe_channel</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/mfe_wires" target="_blank" rel="noopener noreferrer"><code>mfe_wires</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/mfe_video" target="_blank" rel="noopener noreferrer"><code>mfe_video</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/mfe_settings" target="_blank" rel="noopener noreferrer"><code>mfe_settings</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/mfe_shared" target="_blank" rel="noopener noreferrer"><code>mfe_shared</code> <i>&#8599;</i></a></div></div><div class="cmg"><h3>Mobile packages</h3><div class="cml"><a class="chip-link" href="https://github.com/WereformCorp/begenone-pkgm-api" target="_blank" rel="noopener noreferrer"><code>begenone-pkgm-api</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone-pkgm-video" target="_blank" rel="noopener noreferrer"><code>begenone-pkgm-video</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone-pkgm-channel" target="_blank" rel="noopener noreferrer"><code>begenone-pkgm-channel</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone-pkgm-shared" target="_blank" rel="noopener noreferrer"><code>begenone-pkgm-shared</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone-pkgm-settings" target="_blank" rel="noopener noreferrer"><code>begenone-pkgm-settings</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/begenone-pkgm-wire" target="_blank" rel="noopener noreferrer"><code>begenone-pkgm-wire</code> <i>&#8599;</i></a></div></div><div class="cmg"><h3>Docs, tests and the first version</h3><div class="cml"><a class="chip-link" href="https://github.com/WereformCorp/architectural-diagrams" target="_blank" rel="noopener noreferrer"><code>architectural-diagrams</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/api-test-kit" target="_blank" rel="noopener noreferrer"><code>api-test-kit</code> <i>&#8599;</i></a><a class="chip-link" href="https://github.com/WereformCorp/BEGENONE-monolith-legacy" target="_blank" rel="noopener noreferrer"><code>BEGENONE-monolith-legacy</code> <i>&#8599;</i></a></div></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><h2>What I learned</h2></div>
+    <div class="car" data-car>
+      <div class="track">
+        <article class="slide"><small>1 of 3</small><h3>Microservices have a fixed cost</h3><p>Eight services meant a monthly bill even with a few dozen users. Next time: a modular monolith first, and split out only what must scale.</p></article>
+        <article class="slide"><small>2 of 3</small><h3>Local setups lie</h3><p>The monorepo worked on my machine and broke in Expo's cloud builds. Publishing the packages to npm fixed it. <a href="https://medium.com/code-sense/how-i-finally-got-a-react-native-monorepo-working-with-turbo-pnpm-and-an-expo-shell-after-c8afd85522ea" target="_blank" rel="noopener noreferrer">The write-up &#8599;</a></p></article>
+        <article class="slide"><small>3 of 3</small><h3>Write the system down</h3><p>Diagrams and articles kept three people and many services on the same page.</p></article>
+      </div>
+      <div class="carnav"><button type="button" class="prev" aria-label="Previous">&#8592;</button><button type="button" class="next" aria-label="Next">&#8594;</button></div>
+    </div>
+    <a class="vid lc" href="https://www.youtube.com/watch?v=Qs0ZcxZO3F0" target="_blank" rel="noopener noreferrer" style="margin-top:22px">
+      <img src="img/yt-begenone.jpg" alt="Thumbnail of the Introducing BEGENONE video" width="420" height="236">
+      <div><h3>Introducing BEGENONE (4:27)</h3><span>The launch video, edited by me.</span><b class="go">View on YouTube <i>&#8599;</i></b></div>
+    </a>
+  </div>
+</section>
+</div>
+
+<!-- ================= NEUROTEC ================= -->
+<div class="view" data-view="neurotec" hidden>
+<style>
+.shorts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.short{padding:10px;gap:8px}
+.short img{border-radius:10px;width:100%;aspect-ratio:2/3;object-fit:cover}
+.short .st{font-size:13px;font-weight:500;line-height:1.35}
+.short .go{font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.steps div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps b{display:block;font-family:var(--hd);font-weight:600;font-size:17px;color:var(--acc);margin-bottom:4px}
+.steps span{font-size:15px;color:var(--mute);line-height:1.45;display:block}
+.inc{background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:clamp(20px,3.5vw,34px)}
+.inc p{max-width:66ch;margin:10px 0 0}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.shorts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="wrap cs-head">
+  <a class="back" href="#home">&#8592; All work</a>
+  <h1>Neurotec</h1>
+  <p class="lead">An AI study planner that tests you at every checkpoint and won't move on until you understand.</p>
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Designed and built it</dd></div>
+    <div><dt>AI</dt><dd>OpenAI models</dd></div>
+    <div><dt>Payments</dt><dd>Stripe</dd></div>
+    <div><dt>Status</dt><dd>Live in beta, <a href="https://neurotec.io" target="_blank" rel="noopener noreferrer">neurotec.io</a></dd></div>
+  </dl>
+</div>
+<div class="wrap">
+  <figure class="wide" style="background:#eef1fb"><img src="img/neurotec-hero.jpg" alt="Neurotec landing page: Stop rereading, start passing" width="1460" height="574"></figure>
+  <figcaption>The live landing page.</figcaption>
+</div>
+
+<section class="band" style="margin-top:36px">
+  <div class="wrap">
+    <div class="sh"><h2>How it works</h2></div>
+    <div class="flow">
+      <div><b>Pick</b><span>A topic, or upload your notes</span></div>
+      <div><b>Plan</b><span>AI builds a lesson path</span></div>
+      <div><b>Prove</b><span>Answer checkpoint questions</span></div>
+      <div><b>Unlock</b><span>Pass to open the next lesson</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <div class="sh"><h2>Built with</h2></div>
+      <div class="lrow"><div class="lg"><span class="lgi"><img src="img/logos/nextjs.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Next.js</span></div><div class="lg"><span class="lgi"><img src="img/logos/typescript.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">TypeScript</span></div><div class="lg"><span class="lgi"><img src="img/logos/mongodb.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">MongoDB</span></div><div class="lg"><span class="lgi"><img src="img/logos/stripe.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Stripe</span></div><div class="lg"><span class="lgi"><img src="img/logos/docker.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Docker</span></div><div class="lg"><span class="lgi"><img src="img/logos/amazonwebservices.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">AWS Lightsail</span></div></div>
+      <ul class="ticks">
+        <li><span><strong>Google or email sign-in</strong> with email code verification</span></li>
+        <li><span><strong>86 students</strong> answered the validation survey</span></li>
+        <li><span><strong>Semester planner</strong> still in progress</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sh"><h2>Launch videos</h2></div>
+      <div class="shorts"><a class="short lc" href="https://www.youtube.com/shorts/UZEH7ypwZqg" target="_blank" rel="noopener noreferrer"><img src="img/short-3.jpg" alt="Thumbnail of the short video: Finals don&#x27;t fail you. Your system does." width="206" height="309" loading="lazy"><span class="st">Finals don&#x27;t fail you. Your system does.</span><b class="go">YouTube <i>&#8599;</i></b></a><a class="short lc" href="https://www.youtube.com/shorts/ZVDfEk1zp8w" target="_blank" rel="noopener noreferrer"><img src="img/short-4.jpg" alt="Thumbnail of the short video: Studying more doesn&#x27;t help if you&#x27;re studying the wrong things" width="206" height="309" loading="lazy"><span class="st">Studying more doesn&#x27;t help if you&#x27;re studying the wrong things</span><b class="go">YouTube <i>&#8599;</i></b></a><a class="short lc" href="https://www.youtube.com/shorts/fgkv9iYWFIs" target="_blank" rel="noopener noreferrer"><img src="img/short-2.jpg" alt="Thumbnail of the short video: More tools doesn&#x27;t mean more learning" width="206" height="309" loading="lazy"><span class="st">More tools doesn&#x27;t mean more learning</span><b class="go">YouTube <i>&#8599;</i></b></a><a class="short lc" href="https://www.youtube.com/shorts/w9TCqGCrKpE" target="_blank" rel="noopener noreferrer"><img src="img/short-1.jpg" alt="Thumbnail of the short video: You studied more." width="206" height="309" loading="lazy"><span class="st">You studied more.</span><b class="go">YouTube <i>&#8599;</i></b></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="inc">
+      <h2>Security incident, June 2026</h2>
+      <p class="mute">Some API routes that change user records didn't require a valid session, so a crafted request could gain higher access. It was my code, so I ran it as a real incident.</p>
+      <div class="steps">
+        <div><b>Detect</b><span>Analytics flagged direct API requests</span></div>
+        <div><b>Contain</b><span>Locked the routes behind authentication</span></div>
+        <div><b>Fix</b><span>Auth on every write route, plus a field allowlist</span></div>
+        <div><b>Report</b><span>Wrote a formal Security Incident Report</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ================= POSTS ================= -->
+<div class="view" data-view="posts" hidden>
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.post{padding:20px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line2);background:var(--card);border-radius:16px}
+.post h3{font-size:19px;line-height:1.25}
+.pfs{display:flex;gap:6px;flex-wrap:wrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.btnish{padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);font-size:14px}
+.btnish:hover{border-color:var(--acc);text-decoration:none}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.prows{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:14px 18px;border:1px solid var(--line2);border-radius:14px;background:var(--card)}
+.prow code{font-weight:600;font-size:15px;display:block}
+.prow span{color:var(--mute);font-size:15px}
+.plinks{display:flex;flex-wrap:wrap;gap:8px}
+.prev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.carousel{padding:0;overflow:hidden;gap:0}
+.carousel img{border-bottom:1px solid var(--line)}
+.carousel .tx{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.prevside{display:grid;gap:14px}
+.arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.art{flex-direction:row;justify-content:space-between;align-items:center;gap:16px}
+.art b{font-weight:600}
+.art .go{flex:none;margin:0;font-size:14px}
+@media(max-width:980px){.pgrid,.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.prev{grid-template-columns:1fr}}
+@media(max-width:720px){.arts{grid-template-columns:1fr}.prow{grid-template-columns:1fr}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}.art{flex-direction:column;align-items:flex-start}}
+</style>
+<div class="wrap cs-head">
+  <h1>Posts</h1>
+  <p class="lead">Talks, launch posts and write-ups. Every card opens the original in a new tab.</p>
+</div>
+<section class="band" style="border-top:0;padding-top:4px">
+  <div class="wrap"><div class="sh"><h2>Engineering talks</h2><p>A real bug or design decision on camera, with the full write-up on Medium.</p></div><div class="pgrid"><article class="post"><div class="pfs"><span class="pf pf-instagram">Instagram</span><span class="pf pf-medium">Medium</span></div><h3>A video upload that said success and stored 112 bytes</h3><div class="acts"><a class="go btnish" href="https://www.instagram.com/p/DRt7TzOEa5I/" target="_blank" rel="noopener noreferrer">View on Instagram <i>&#8599;</i></a><a class="go btnish" href="https://medium.com/code-sense/my-s3-multipart-upload-was-lying-to-me-heres-how-i-caught-it-53eb27f065b0" target="_blank" rel="noopener noreferrer">Read on Medium <i>&#8599;</i></a></div></article><article class="post"><div class="pfs"><span class="pf pf-instagram">Instagram</span><span class="pf pf-medium">Medium</span></div><h3>A signup flow that returned 201 and locked every user out</h3><div class="acts"><a class="go btnish" href="https://www.instagram.com/p/DRwe8EFEbh6/" target="_blank" rel="noopener noreferrer">View on Instagram <i>&#8599;</i></a><a class="go btnish" href="https://medium.com/code-sense/the-signup-system-that-worked-but-locked-users-out-f20cda5f18fa" target="_blank" rel="noopener noreferrer">Read on Medium <i>&#8599;</i></a></div></article><article class="post"><div class="pfs"><span class="pf pf-instagram">Instagram</span><span class="pf pf-medium">Medium</span></div><h3>Why the React Native app moved to a monorepo</h3><div class="acts"><a class="go btnish" href="https://www.instagram.com/p/DRy_KXHEWBD/" target="_blank" rel="noopener noreferrer">View on Instagram <i>&#8599;</i></a><a class="go btnish" href="https://medium.com/code-sense/how-i-finally-got-a-react-native-monorepo-working-with-turbo-pnpm-and-an-expo-shell-after-c8afd85522ea" target="_blank" rel="noopener noreferrer">Read on Medium <i>&#8599;</i></a></div></article></div></div>
+</section>
+<section class="band" id="posts-packages">
+  <div class="wrap"><div class="sh"><h2>Published packages</h2></div><div class="prows"><div class="prow"><div><code>@wereform/pkgm-api</code><span>API client</span></div><div class="plinks"><a class="chip-link" href="https://www.npmjs.com/package/@wereform/pkgm-api" target="_blank" rel="noopener noreferrer"><span class="dot pf-npm"></span>View on npm <i>&#8599;</i></a><a class="chip-link" href="https://www.instagram.com/p/DSe00iKkROC/" target="_blank" rel="noopener noreferrer"><span class="dot pf-instagram"></span>View on Instagram <i>&#8599;</i></a><a class="chip-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7405499487864918018/" target="_blank" rel="noopener noreferrer"><span class="dot pf-linkedin"></span>View on LinkedIn <i>&#8599;</i></a></div></div><div class="prow"><div><code>@wereform/pkgm-video</code><span>Video UI</span></div><div class="plinks"><a class="chip-link" href="https://www.npmjs.com/package/@wereform/pkgm-video" target="_blank" rel="noopener noreferrer"><span class="dot pf-npm"></span>View on npm <i>&#8599;</i></a><a class="chip-link" href="https://www.instagram.com/p/DSgrs2YkYjP/" target="_blank" rel="noopener noreferrer"><span class="dot pf-instagram"></span>View on Instagram <i>&#8599;</i></a><a class="chip-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7405500742595207169/" target="_blank" rel="noopener noreferrer"><span class="dot pf-linkedin"></span>View on LinkedIn <i>&#8599;</i></a></div></div><div class="prow"><div><code>@wereform/pkgm-channel</code><span>Channel UI</span></div><div class="plinks"><a class="chip-link" href="https://www.npmjs.com/package/@wereform/pkgm-channel" target="_blank" rel="noopener noreferrer"><span class="dot pf-npm"></span>View on npm <i>&#8599;</i></a><a class="chip-link" href="https://www.instagram.com/p/DSlwmF9kQ5V/" target="_blank" rel="noopener noreferrer"><span class="dot pf-instagram"></span>View on Instagram <i>&#8599;</i></a><a class="chip-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7405500412457500672/" target="_blank" rel="noopener noreferrer"><span class="dot pf-linkedin"></span>View on LinkedIn <i>&#8599;</i></a></div></div><div class="prow"><div><code>@wereform/pkgm-shared</code><span>Shared UI</span></div><div class="plinks"><a class="chip-link" href="https://www.npmjs.com/package/@wereform/pkgm-shared" target="_blank" rel="noopener noreferrer"><span class="dot pf-npm"></span>View on npm <i>&#8599;</i></a><a class="chip-link" href="https://www.instagram.com/p/DSq8IApkVjt/" target="_blank" rel="noopener noreferrer"><span class="dot pf-instagram"></span>View on Instagram <i>&#8599;</i></a><a class="chip-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7405500009984614404/" target="_blank" rel="noopener noreferrer"><span class="dot pf-linkedin"></span>View on LinkedIn <i>&#8599;</i></a></div></div><div class="prow"><div><code>@wereform/pkgm-settings</code><span>Settings UI</span></div><div class="plinks"><a class="chip-link" href="https://www.npmjs.com/package/@wereform/pkgm-settings" target="_blank" rel="noopener noreferrer"><span class="dot pf-npm"></span>View on npm <i>&#8599;</i></a><a class="chip-link" href="https://www.instagram.com/p/DSrqUzgEfwf/" target="_blank" rel="noopener noreferrer"><span class="dot pf-instagram"></span>View on Instagram <i>&#8599;</i></a><a class="chip-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7405504178401366016/" target="_blank" rel="noopener noreferrer"><span class="dot pf-linkedin"></span>View on LinkedIn <i>&#8599;</i></a></div></div><div class="prow"><div><code>@wereform/pkgm-wire</code><span>Wires UI</span></div><div class="plinks"><a class="chip-link" href="https://www.npmjs.com/package/@wereform/pkgm-wire" target="_blank" rel="noopener noreferrer"><span class="dot pf-npm"></span>View on npm <i>&#8599;</i></a><a class="chip-link" href="https://www.instagram.com/p/DS1uvM1EUKQ/" target="_blank" rel="noopener noreferrer"><span class="dot pf-instagram"></span>View on Instagram <i>&#8599;</i></a><a class="chip-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7405501091519401985/" target="_blank" rel="noopener noreferrer"><span class="dot pf-linkedin"></span>View on LinkedIn <i>&#8599;</i></a></div></div></div></div>
+</section>
+<section class="band">
+  <div class="wrap"><div class="sh"><h2>Neurotec launch shorts</h2></div><div class="sgrid"><a class="short lc" href="https://www.youtube.com/shorts/UZEH7ypwZqg" target="_blank" rel="noopener noreferrer"><img src="img/short-3.jpg" alt="Thumbnail of the short video: Finals don&#x27;t fail you. Your system does." width="206" height="309" loading="lazy"><span class="st">Finals don&#x27;t fail you. Your system does.</span><b class="go">View on YouTube <i>&#8599;</i></b></a><a class="short lc" href="https://www.youtube.com/shorts/ZVDfEk1zp8w" target="_blank" rel="noopener noreferrer"><img src="img/short-4.jpg" alt="Thumbnail of the short video: Studying more doesn&#x27;t help if you&#x27;re studying the wrong things" width="206" height="309" loading="lazy"><span class="st">Studying more doesn&#x27;t help if you&#x27;re studying the wrong things</span><b class="go">View on YouTube <i>&#8599;</i></b></a><a class="short lc" href="https://www.youtube.com/shorts/fgkv9iYWFIs" target="_blank" rel="noopener noreferrer"><img src="img/short-2.jpg" alt="Thumbnail of the short video: More tools doesn&#x27;t mean more learning" width="206" height="309" loading="lazy"><span class="st">More tools doesn&#x27;t mean more learning</span><b class="go">View on YouTube <i>&#8599;</i></b></a><a class="short lc" href="https://www.youtube.com/shorts/w9TCqGCrKpE" target="_blank" rel="noopener noreferrer"><img src="img/short-1.jpg" alt="Thumbnail of the short video: You studied more." width="206" height="309" loading="lazy"><span class="st">You studied more.</span><b class="go">View on YouTube <i>&#8599;</i></b></a></div></div>
+</section>
+<section class="band">
+  <div class="wrap"><div class="sh"><h2>BEGENONE architecture notes</h2></div><div class="pgrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><a class="post lc" href="https://www.linkedin.com/feed/update/urn:li:share:7345774452485328896/" target="_blank" rel="noopener noreferrer"><div class="pfs"><span class="pf pf-linkedin">LinkedIn</span></div><h3>How BEGENONE splits into microservices and microfrontends</h3><b class="go">View on LinkedIn <i>&#8599;</i></b></a><a class="post lc" href="https://www.linkedin.com/feed/update/urn:li:share:7344399124638638083/" target="_blank" rel="noopener noreferrer"><div class="pfs"><span class="pf pf-linkedin">LinkedIn</span></div><h3>The video upload flow: Node.js, S3 and CloudFront</h3><b class="go">View on LinkedIn <i>&#8599;</i></b></a><a class="post lc" href="https://www.linkedin.com/feed/update/urn:li:share:7345776051496591361/" target="_blank" rel="noopener noreferrer"><div class="pfs"><span class="pf pf-linkedin">LinkedIn</span></div><h3>Giving every service its own domain</h3><b class="go">View on LinkedIn <i>&#8599;</i></b></a><a class="post lc" href="https://www.linkedin.com/feed/update/urn:li:share:7346767150918877186/" target="_blank" rel="noopener noreferrer"><div class="pfs"><span class="pf pf-linkedin">LinkedIn</span></div><h3>Why users and channels are separate in the data model</h3><b class="go">View on LinkedIn <i>&#8599;</i></b></a></div></div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><h2>Product previews</h2></div>
+    <div class="prev">
+      <a class="carousel lc" href="https://www.instagram.com/p/C9wKp3qSIZJ/" target="_blank" rel="noopener noreferrer">
+        <img src="img/clipz.jpg" alt="BEGENONE launch slide: ClipZ, a short video player with a comments panel" width="1080" height="616" loading="lazy">
+        <div class="tx">
+          <div class="pfs"><span class="pf pf-instagram">Instagram</span></div>
+          <h3 style="font-size:19px">BEGENONE launch carousel</h3>
+          <p class="mute sm" style="margin:0">Five slides. Shown: ClipZ. Numbers in the mockups are sample data.</p>
+          <b class="go">View all slides on Instagram <i>&#8599;</i></b>
+        </div>
+      </a>
+      <div class="prevside">
+        <a class="post lc" href="https://www.instagram.com/p/C_VoeEaPsV-/" target="_blank" rel="noopener noreferrer"><div class="pfs"><span class="pf pf-instagram">Instagram</span></div><h3>Demo: upload, comments and the overall look</h3><b class="go">View on Instagram <i>&#8599;</i></b></a>
+        <a class="post lc" href="https://www.youtube.com/watch?v=Qs0ZcxZO3F0" target="_blank" rel="noopener noreferrer"><div class="pfs"><span class="pf pf-youtube">YouTube</span></div><h3>Introducing BEGENONE, the launch video</h3><b class="go">View on YouTube <i>&#8599;</i></b></a>
+        <a class="post lc" href="https://www.linkedin.com/feed/update/urn:li:share:7268264465320558593/" target="_blank" rel="noopener noreferrer"><div class="pfs"><span class="pf pf-linkedin">LinkedIn</span></div><h3>The beta launch announcement</h3><b class="go">View on LinkedIn <i>&#8599;</i></b></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap"><div class="sh"><h2>Writing</h2><a class="chip-link" href="https://medium.com/wereform" target="_blank" rel="noopener noreferrer">All 20 articles <i>&#8599;</i></a></div><div class="arts"><a class="art lc" href="https://medium.com/code-sense/my-s3-multipart-upload-was-lying-to-me-heres-how-i-caught-it-53eb27f065b0" target="_blank" rel="noopener noreferrer"><b>My S3 multipart upload was lying to me. Here&#x27;s how I caught it</b><b class="go">Read on Medium <i>&#8599;</i></b></a><a class="art lc" href="https://medium.com/wereform/why-i-switched-to-s3-multipart-uploads-for-video-in-a-microservice-architecture-bae64d66f327" target="_blank" rel="noopener noreferrer"><b>Why I switched to S3 multipart uploads for video</b><b class="go">Read on Medium <i>&#8599;</i></b></a><a class="art lc" href="https://medium.com/wereform/designing-a-subscription-based-access-system-end-to-end-36fb207b3394" target="_blank" rel="noopener noreferrer"><b>Designing a subscription-based access system end to end</b><b class="go">Read on Medium <i>&#8599;</i></b></a><a class="art lc" href="https://medium.com/wereform/raw-debugging-expo-video-playback-technical-timeline-ab6eb8501af4" target="_blank" rel="noopener noreferrer"><b>Debugging Expo video playback: a technical timeline</b><b class="go">Read on Medium <i>&#8599;</i></b></a><a class="art lc" href="https://medium.com/wereform/dev-vs-prod-is-not-a-config-problem-a078e285fb14" target="_blank" rel="noopener noreferrer"><b>Dev vs prod is not a config problem</b><b class="go">Read on Medium <i>&#8599;</i></b></a><a class="art lc" href="https://medium.com/wereform/why-most-side-projects-die-at-the-deployment-stage-0dad66263e6c" target="_blank" rel="noopener noreferrer"><b>Why most side projects die at the deployment stage</b><b class="go">Read on Medium <i>&#8599;</i></b></a></div></div>
+</section>
+</div>
+
+<!-- ================= CERTIFICATES ================= -->
+<div class="view" data-view="certificates" hidden>
+<style>
+.flts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.flt{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.flt span{color:var(--mute);font-size:13px;margin-left:4px}
+.flt[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1d1108}.flt[aria-pressed=true] span{color:#1d1108}
+.cg{font-size:22px;margin:34px 0 0}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.cert{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--card)}
+.thumb{position:relative;display:block;padding:0;border:0;border-bottom:1px solid var(--line);background:#f3f4f6;cursor:zoom-in}
+.thumb img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.zoom{position:absolute;right:10px;bottom:10px;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(20,14,10,.82);color:#fff}
+.thumb:hover .zoom{background:var(--acc);color:#1d1108}
+.ct{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ct h3{font-size:16px;line-height:1.3}
+.ct p{margin:0;font-size:14px;color:var(--mute)}
+.ct .go{margin-top:auto;padding-top:4px;font-size:14px}
+.note{color:var(--mute);font-size:15px;margin:10px 0 0;max-width:70ch}
+@media(max-width:900px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.certs{grid-template-columns:1fr}}
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);width:100%}
+dialog#lb::backdrop{background:rgba(10,7,5,.86)}
+#lb .lbw{background:#fff;border-radius:14px;overflow:hidden}
+#lb img{width:100%;height:auto;max-height:80vh;object-fit:contain;background:#fff}
+#lb .bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;background:#1b1612;color:#f4eee7;font-size:15px}
+#lb button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #5a4a3c;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+</style>
+<div class="wrap cs-head" style="padding-bottom:clamp(48px,7vw,88px)">
+  <h1>Course certificates</h1>
+  <p class="lead">31 certificates, 604+ hours of courses.</p>
+  <p class="note">Course completion certificates, not official exam certifications. The AWS ones are exam prep courses. Select one to see it full size.</p>
+  <div class="flts" role="group" aria-label="Filter certificates"><button type="button" class="flt" aria-pressed="true" data-g="all">All <span>31</span></button><button type="button" class="flt" aria-pressed="false" data-g="cloud-and-devops">Cloud and DevOps <span>5</span></button><button type="button" class="flt" aria-pressed="false" data-g="software-engineering">Software engineering <span>13</span></button><button type="button" class="flt" aria-pressed="false" data-g="security">Security <span>6</span></button><button type="button" class="flt" aria-pressed="false" data-g="leadership-and-delivery">Leadership and delivery <span>7</span></button></div>
+  <section class="cgrp" data-g="cloud-and-devops"><h2 class="cg">Cloud and DevOps</h2><div class="certs"><article class="cert"><button class="thumb" type="button" data-full="img/certs/aws-dev.jpg" data-alt="Ultimate AWS Certified Developer Associate (DVA-C02), exam prep course certificate" aria-label="Enlarge certificate: Ultimate AWS Certified Developer Associate (DVA-C02), exam prep course"><img src="img/certs/aws-dev-t.jpg" alt="Ultimate AWS Certified Developer Associate (DVA-C02), exam prep course certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Ultimate AWS Certified Developer Associate (DVA-C02), exam prep course</h3><p>Udemy, Stephane Maarek, 2024, 33 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-81a7e1ea-050e-4659-8911-b746b30101e5/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/aws-cp.jpg" data-alt="Ultimate AWS Certified Cloud Practitioner (CLF-C02), exam prep course certificate" aria-label="Enlarge certificate: Ultimate AWS Certified Cloud Practitioner (CLF-C02), exam prep course"><img src="img/certs/aws-cp-t.jpg" alt="Ultimate AWS Certified Cloud Practitioner (CLF-C02), exam prep course certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Ultimate AWS Certified Cloud Practitioner (CLF-C02), exam prep course</h3><p>Udemy, Stephane Maarek, 2024, 15 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-e8842da6-4b91-4096-9253-123a953a0c67/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/docker-k8s.jpg" data-alt="Docker and Kubernetes: The Practical Guide certificate" aria-label="Enlarge certificate: Docker and Kubernetes: The Practical Guide"><img src="img/certs/docker-k8s-t.jpg" alt="Docker and Kubernetes: The Practical Guide certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Docker and Kubernetes: The Practical Guide</h3><p>Udemy, Academind, 2024, 23.5 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-40d9898a-c705-42ac-8a29-97e50fecb618/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/gh-actions.jpg" data-alt="GitHub Actions: The Complete Guide certificate" aria-label="Enlarge certificate: GitHub Actions: The Complete Guide"><img src="img/certs/gh-actions-t.jpg" alt="GitHub Actions: The Complete Guide certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>GitHub Actions: The Complete Guide</h3><p>Udemy, Academind, 2024, 10.5 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-3bddcf8e-fad7-464f-a3fd-d06e470b8312/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/linux.jpg" data-alt="Mastering Linux: The Comprehensive Guide certificate" aria-label="Enlarge certificate: Mastering Linux: The Comprehensive Guide"><img src="img/certs/linux-t.jpg" alt="Mastering Linux: The Comprehensive Guide certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Mastering Linux: The Comprehensive Guide</h3><p>Udemy, Jannis Seemann and Denis Panjuta, 2026, 71.5 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-0573d173-90db-43af-adb5-a84ca4b63c80/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article></div></section><section class="cgrp" data-g="software-engineering"><h2 class="cg">Software engineering</h2><div class="certs"><article class="cert"><button class="thumb" type="button" data-full="img/certs/architecture.jpg" data-alt="Software Architecture and Design of Modern Large Scale Systems certificate" aria-label="Enlarge certificate: Software Architecture and Design of Modern Large Scale Systems"><img src="img/certs/architecture-t.jpg" alt="Software Architecture and Design of Modern Large Scale Systems certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Software Architecture and Design of Modern Large Scale Systems</h3><p>Udemy, Michael Pogrebinsky, 2025, 8 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-4cb5ad74-df62-42e8-bc91-db113b229259/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/node.jpg" data-alt="Node.js, Express, MongoDB and More: The Complete Bootcamp certificate" aria-label="Enlarge certificate: Node.js, Express, MongoDB and More: The Complete Bootcamp"><img src="img/certs/node-t.jpg" alt="Node.js, Express, MongoDB and More: The Complete Bootcamp certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Node.js, Express, MongoDB and More: The Complete Bootcamp</h3><p>Udemy, Jonas Schmedtmann, 2023, 42 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-cd7ba2be-cf7f-4425-823f-3484384290c7/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/react.jpg" data-alt="The Ultimate React Course: React, Next.js, Redux and More certificate" aria-label="Enlarge certificate: The Ultimate React Course: React, Next.js, Redux and More"><img src="img/certs/react-t.jpg" alt="The Ultimate React Course: React, Next.js, Redux and More certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>The Ultimate React Course: React, Next.js, Redux and More</h3><p>Udemy, Jonas Schmedtmann, 2025, 84 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-a085bc96-3865-4628-88a5-acebbcaa0b4f/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/react-native.jpg" data-alt="React Native: The Practical Guide certificate" aria-label="Enlarge certificate: React Native: The Practical Guide"><img src="img/certs/react-native-t.jpg" alt="React Native: The Practical Guide certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>React Native: The Practical Guide</h3><p>Udemy, Academind, 2025, 28.5 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-cf8c33e6-03e0-4a4d-b4bc-dd558c5f3a2e/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/typescript.jpg" data-alt="Understanding TypeScript certificate" aria-label="Enlarge certificate: Understanding TypeScript"><img src="img/certs/typescript-t.jpg" alt="Understanding TypeScript certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Understanding TypeScript</h3><p>Udemy, Academind, 2025, 22.5 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-f00aafbd-7056-4372-aabc-92f816d4559c/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/javascript.jpg" data-alt="The Complete JavaScript Course: From Zero to Expert certificate" aria-label="Enlarge certificate: The Complete JavaScript Course: From Zero to Expert"><img src="img/certs/javascript-t.jpg" alt="The Complete JavaScript Course: From Zero to Expert certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>The Complete JavaScript Course: From Zero to Expert</h3><p>Udemy, Jonas Schmedtmann, 2022, 69 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-12e51fb2-6d34-460e-aded-21df7108c14b/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/js-testing.jpg" data-alt="JavaScript Unit Testing: The Practical Guide certificate" aria-label="Enlarge certificate: JavaScript Unit Testing: The Practical Guide"><img src="img/certs/js-testing-t.jpg" alt="JavaScript Unit Testing: The Practical Guide certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>JavaScript Unit Testing: The Practical Guide</h3><p>Udemy, Academind, 2025, 5.5 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-3d56ebea-278a-4891-95ed-f0f69ce40535/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/node-testing.jpg" data-alt="Node.js and Express: Unit and Integration Testing with Jest certificate" aria-label="Enlarge certificate: Node.js and Express: Unit and Integration Testing with Jest"><img src="img/certs/node-testing-t.jpg" alt="Node.js and Express: Unit and Integration Testing with Jest certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Node.js and Express: Unit and Integration Testing with Jest</h3><p>Udemy, Stefan Hyltoft, 2026, 3 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-1d2fd1cf-d89d-46e1-9c0d-4ce0c53b85cc/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/python.jpg" data-alt="The Complete Python Developer certificate" aria-label="Enlarge certificate: The Complete Python Developer"><img src="img/certs/python-t.jpg" alt="The Complete Python Developer certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>The Complete Python Developer</h3><p>Udemy, Andrei Neagoie, 2025, 31 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-c54c7a73-fc7d-4cfe-aef2-418b6b861242/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/c.jpg" data-alt="The Complete C Programming Bootcamp certificate" aria-label="Enlarge certificate: The Complete C Programming Bootcamp"><img src="img/certs/c-t.jpg" alt="The Complete C Programming Bootcamp certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>The Complete C Programming Bootcamp</h3><p>Udemy, Byte Garage, 2026, 25 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-a50dc3d9-8eac-41e7-b1ac-9d343c57cce8/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/css-sass.jpg" data-alt="Advanced CSS and Sass: Flexbox, Grid, Animations and More certificate" aria-label="Enlarge certificate: Advanced CSS and Sass: Flexbox, Grid, Animations and More"><img src="img/certs/css-sass-t.jpg" alt="Advanced CSS and Sass: Flexbox, Grid, Animations and More certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Advanced CSS and Sass: Flexbox, Grid, Animations and More</h3><p>Udemy, Jonas Schmedtmann, 2021, 28 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-6c17ec1a-6fb1-488a-a029-353994216ba7/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/html-css.jpg" data-alt="Build Responsive Real-World Websites with HTML and CSS certificate" aria-label="Enlarge certificate: Build Responsive Real-World Websites with HTML and CSS"><img src="img/certs/html-css-t.jpg" alt="Build Responsive Real-World Websites with HTML and CSS certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Build Responsive Real-World Websites with HTML and CSS</h3><p>Udemy, Jonas Schmedtmann, 2021, 37.5 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-c9eb7355-a72a-4aab-9547-6c77e5db7e77/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/unity.jpg" data-alt="Complete C# Unity Game Developer 2D certificate" aria-label="Enlarge certificate: Complete C# Unity Game Developer 2D"><img src="img/certs/unity-t.jpg" alt="Complete C# Unity Game Developer 2D certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Complete C# Unity Game Developer 2D</h3><p>Udemy, GameDev.tv, 2021, 18 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-65811f01-8b1e-4f92-a4ee-e02304aa173f/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article></div></section><section class="cgrp" data-g="security"><h2 class="cg">Security</h2><div class="certs"><article class="cert"><button class="thumb" type="button" data-full="img/certs/g-foundations.jpg" data-alt="Foundations of Cybersecurity certificate" aria-label="Enlarge certificate: Foundations of Cybersecurity"><img src="img/certs/g-foundations-t.jpg" alt="Foundations of Cybersecurity certificate of completion" width="560" height="433" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Foundations of Cybersecurity</h3><p>Google, on Coursera, 2026</p><span class="sm mute">Verify link is on the certificate</span></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/g-risks.jpg" data-alt="Play It Safe: Manage Security Risks certificate" aria-label="Enlarge certificate: Play It Safe: Manage Security Risks"><img src="img/certs/g-risks-t.jpg" alt="Play It Safe: Manage Security Risks certificate of completion" width="560" height="433" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Play It Safe: Manage Security Risks</h3><p>Google, on Coursera, 2026</p><span class="sm mute">Verify link is on the certificate</span></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/g-networks.jpg" data-alt="Connect and Protect: Networks and Network Security certificate" aria-label="Enlarge certificate: Connect and Protect: Networks and Network Security"><img src="img/certs/g-networks-t.jpg" alt="Connect and Protect: Networks and Network Security certificate of completion" width="560" height="433" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Connect and Protect: Networks and Network Security</h3><p>Google, on Coursera, 2026</p><span class="sm mute">Verify link is on the certificate</span></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/g-linux-sql.jpg" data-alt="Tools of the Trade: Linux and SQL certificate" aria-label="Enlarge certificate: Tools of the Trade: Linux and SQL"><img src="img/certs/g-linux-sql-t.jpg" alt="Tools of the Trade: Linux and SQL certificate of completion" width="560" height="433" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Tools of the Trade: Linux and SQL</h3><p>Google, on Coursera, 2026</p><span class="sm mute">Verify link is on the certificate</span></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/cyber-logix.jpg" data-alt="Cyber Security: From Beginner to Expert certificate" aria-label="Enlarge certificate: Cyber Security: From Beginner to Expert"><img src="img/certs/cyber-logix-t.jpg" alt="Cyber Security: From Beginner to Expert certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Cyber Security: From Beginner to Expert</h3><p>Udemy, Logix Academy, 2026, 15.5 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-926e0b06-9b0a-4153-952c-156354f985ff/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/oauth.jpg" data-alt="The Nuts and Bolts of OAuth 2.0 certificate" aria-label="Enlarge certificate: The Nuts and Bolts of OAuth 2.0"><img src="img/certs/oauth-t.jpg" alt="The Nuts and Bolts of OAuth 2.0 certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>The Nuts and Bolts of OAuth 2.0</h3><p>Udemy, Aaron Parecki, 2025, 3.5 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-65eaa27b-24c1-478b-b0be-7cda4cb19723/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article></div></section><section class="cgrp" data-g="leadership-and-delivery"><h2 class="cg">Leadership and delivery</h2><div class="certs"><article class="cert"><button class="thumb" type="button" data-full="img/certs/team-lead.jpg" data-alt="From Developer to Team Lead: Effective Dev Team Leading certificate" aria-label="Enlarge certificate: From Developer to Team Lead: Effective Dev Team Leading"><img src="img/certs/team-lead-t.jpg" alt="From Developer to Team Lead: Effective Dev Team Leading certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>From Developer to Team Lead: Effective Dev Team Leading</h3><p>Udemy, Oren Abbou, 2025, 2 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-5d2ccd3d-37cc-4d7b-9082-61bddb25a329/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/jira.jpg" data-alt="Jira and Confluence Masterclass for Projects and Teams certificate" aria-label="Enlarge certificate: Jira and Confluence Masterclass for Projects and Teams"><img src="img/certs/jira-t.jpg" alt="Jira and Confluence Masterclass for Projects and Teams certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Jira and Confluence Masterclass for Projects and Teams</h3><p>Udemy, Niels Rabe, 2025, 10.5 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-7d175b44-fa41-4d98-9064-eebb893c5eb2/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/agile.jpg" data-alt="The Complete Agile and Scrum Project Management Course certificate" aria-label="Enlarge certificate: The Complete Agile and Scrum Project Management Course"><img src="img/certs/agile-t.jpg" alt="The Complete Agile and Scrum Project Management Course certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>The Complete Agile and Scrum Project Management Course</h3><p>Udemy, 365 Careers, 2025, 4 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-932dd636-6a08-45f5-92da-7fb41ebb84b2/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/pm.jpg" data-alt="The Project Management Course: Beginner to PROject Manager certificate" aria-label="Enlarge certificate: The Project Management Course: Beginner to PROject Manager"><img src="img/certs/pm-t.jpg" alt="The Project Management Course: Beginner to PROject Manager certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>The Project Management Course: Beginner to PROject Manager</h3><p>Udemy, 365 Careers, 2025, 8 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-d1428d3b-22eb-44b6-8357-2f4e8a17509e/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/it-pm.jpg" data-alt="IT Project Management with Key Templates and Checklists certificate" aria-label="Enlarge certificate: IT Project Management with Key Templates and Checklists"><img src="img/certs/it-pm-t.jpg" alt="IT Project Management with Key Templates and Checklists certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>IT Project Management with Key Templates and Checklists</h3><p>Udemy, Yassine Tounsi, 2025, 2 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-66907e03-a16a-4ac5-91d9-0b86d6d13fd6/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/hybrid-teams.jpg" data-alt="Leading Hybrid and Remote Teams certificate" aria-label="Enlarge certificate: Leading Hybrid and Remote Teams"><img src="img/certs/hybrid-teams-t.jpg" alt="Leading Hybrid and Remote Teams certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Leading Hybrid and Remote Teams</h3><p>Udemy, Lahcen Bouya, 2025, 1 hour</p><a class="go sm" href="https://www.udemy.com/certificate/UC-1da44b2a-ee39-4d93-b090-cadd6f57141e/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article><article class="cert"><button class="thumb" type="button" data-full="img/certs/virtual-teams.jpg" data-alt="Leading Remote or Virtual Teams certificate" aria-label="Enlarge certificate: Leading Remote or Virtual Teams"><img src="img/certs/virtual-teams-t.jpg" alt="Leading Remote or Virtual Teams certificate of completion" width="560" height="417" loading="lazy"><span class="zoom">View larger</span></button><div class="ct"><h3>Leading Remote or Virtual Teams</h3><p>Udemy, Lawrence M. Miller, 2025, 2 hours</p><a class="go sm" href="https://www.udemy.com/certificate/UC-a71e0316-bb86-442e-92c7-3253acb93223/" target="_blank" rel="noopener noreferrer">Verify on Udemy <i>&#8599;</i></a></div></article></div></section>
+</div>
+<dialog id="lb" aria-label="Certificate">
+  <div class="lbw"><img id="lbi" alt=""><div class="bar"><span id="lbc"></span><button type="button" id="lbx">Close</button></div></div>
+</dialog>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" data-view="about" hidden>
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;padding-top:clamp(36px,6vw,68px)}
+.ab img{border-radius:24px}
+.ab h1{font-size:clamp(38px,5vw,54px);margin-bottom:16px}
+.ab p{max-width:60ch}
+.ab .sig{font-weight:600;margin:0}
+@media(max-width:760px){.ab{grid-template-columns:1fr}.ab img{width:160px}}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative;margin-top:8px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 25%,transparent))}
+.tl div{position:relative;padding:28px 14px 0 0}
+.tl div::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl small{display:block;color:var(--acc);font-weight:600;font-size:14px}
+.tl b{display:block;font-family:var(--hd);font-weight:600;font-size:17px;line-height:1.25;margin-top:4px}
+@media(max-width:900px){.tl{grid-template-columns:1fr;gap:18px}.tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 25%,transparent))}.tl div{padding:0 0 0 34px}.tl div::before{top:2px}}
+.secg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.secg .lrow{grid-template-columns:repeat(5,minmax(0,1fr))}
+.topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.topics span{font-size:14px;padding:6px 11px;border-radius:9px;border:1px solid var(--line2);background:var(--card2)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chain span{padding:9px 13px;border-radius:12px;background:linear-gradient(160deg,rgba(255,150,70,.20),rgba(255,150,70,.05));border:1px solid rgba(255,150,70,.38);font-size:15px;font-weight:500}
+.chain i{font-style:normal;color:var(--acc);font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.box h3{font-size:17px;margin-bottom:14px}
+@media(max-width:900px){.secg{grid-template-columns:1fr}}
+.edu{border-top:1px solid var(--line)}
+.edu div{padding:13px 0;border-bottom:1px solid var(--line)}
+.edu b{display:block;font-weight:600}
+.edu span{color:var(--mute);font-size:15px}
+.duo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.duo .side{display:grid;gap:12px}
+.duo .side .lc b.h{font-family:var(--hd);font-weight:600;font-size:19px}
+.duo .side .lc span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+</style>
+<div class="wrap ab">
+  <img src="img/headshot.jpg" alt="Portrait of Areesh Alam" width="480" height="480">
+  <div>
+    <h1>About me</h1>
+    <p>I grew up as a refugee in Thailand, where I spent nine years and studied at home with private tutors. With no classroom to go to, I learned to teach myself, and that's still how I work.</p>
+    <p>I started coding in 2021 and was doing paid remote work the same year. In 2023, while still finishing school, I started WeReform to build BEGENONE.</p>
+    <p class="sig">I learn fast, stay calm when things break, and finish what I start.</p>
+  </div>
+</div>
+
+<section class="band" style="margin-top:44px">
+  <div class="wrap">
+    <div class="sh"><h2>The road so far</h2></div>
+    <div class="tl">
+      <div><small>Nine years</small><b>Thailand, learning at home</b></div>
+      <div><small>2021</small><b>First code, first remote client</b></div>
+      <div><small>2022</small><b>E-commerce build for a German client</b></div>
+      <div><small>2023</small><b>Started building BEGENONE</b></div>
+      <div><small>2024</small><b>HSC, Sydney</b></div>
+      <div><small>2026</small><b>Neurotec live, Cyber Security diploma</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><h2>Security</h2><p>Diploma of IT, Cyber Security and Advanced Networking, TAFE NSW. Final result pending.</p></div>
+    <div class="secg">
+      <div class="box">
+        <h3>Tools and topics</h3>
+        <div class="lrow" style="background:none;border:0;padding:0"><div class="lg"><span class="lgi"><img src="img/logos/splunk.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Splunk</span></div><div class="lg"><span class="lgi"><img src="img/logos/wireshark.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Wireshark</span></div><div class="lg"><span class="lgi"><img src="img/logos/pfsense.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">pfSense</span></div><div class="lg"><span class="lgi"><img src="img/logos/linux.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Linux</span></div><div class="lg"><span class="lgi"><img src="img/logos/docker.svg" alt="" width="30" height="30" loading="lazy"></span><span class="lgn">Containers</span></div></div>
+        <div class="topics"><span>Network security</span><span>SIEM and log analysis</span><span>Vulnerability management</span><span>Incident response</span><span>Digital forensics</span><span>Threat modelling</span><span>System hardening</span><span>Web app security</span></div>
+      </div>
+      <div class="box">
+        <h3>Assessed build: a virtualised business network</h3>
+        <div class="chain"><span>Remote user</span><i>&#8594;</i><span>OpenVPN</span><i>&#8594;</i><span>pfSense firewall</span><i>&#8594;</i><span>FreeRADIUS and MFA</span><i>&#8594;</i><span>SSH and Rocket.Chat</span><i>&#8594;</i><span>Backup and recovery</span></div>
+        <p class="mute sm" style="margin:16px 0 0">Plus four Google Cybersecurity courses on Coursera, with a fifth under way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap duo">
+    <div>
+      <div class="sh"><h2>Education</h2></div>
+      <div class="edu">
+        <div><b>Diploma of Information Technology (Cyber Security and Advanced Networking)</b><span>TAFE NSW, 2026, result pending</span></div>
+        <div><b>Diploma of Leadership and Management</b><span>TAFE NSW, in progress</span></div>
+        <div><b>Higher School Certificate</b><span>Blacktown Boys High School, 2024</span></div>
+      </div>
+    </div>
+    <div class="side">
+      <a class="lc" href="#certificates"><b class="h">31 course certificates</b><span>Cloud, software, security, leadership</span><b class="go">View <i>&#8594;</i></b></a>
+      <a class="lc" href="#posts"><b class="h">Talks, posts and articles</b><span>Video, writing and launches</span><b class="go">View <i>&#8594;</i></b></a>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<style>
+.foot{background:var(--orange);color:var(--onor);padding:clamp(52px,7vw,88px) 0 26px;position:relative;overflow:hidden}
+.foot::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;border:2px solid rgba(29,17,8,.10);box-shadow:0 0 0 70px rgba(255,255,255,.07),0 0 0 140px rgba(29,17,8,.04);pointer-events:none}
+.fgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,6vw,88px);align-items:start}
+.foot h2{font-size:clamp(34px,5vw,56px);margin-bottom:14px}
+.foot p{max-width:40ch;font-size:18px;margin-bottom:22px}
+.foot .mailbig{font-family:var(--hd);font-weight:600;font-size:clamp(22px,2.8vw,30px);color:var(--onor);overflow-wrap:anywhere;text-decoration-thickness:2px;text-underline-offset:6px}
+.flinks{border-top:1.5px solid rgba(29,17,8,.28)}
+.flinks a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-height:56px;padding:15px 2px;border-bottom:1.5px solid rgba(29,17,8,.28);color:var(--onor);text-decoration:none}
+.flinks b{font-family:var(--hd);font-weight:600;font-size:19px}
+.flinks span{font-size:15px;opacity:.78;text-align:right}
+.flinks a:hover b{text-decoration:underline;text-underline-offset:4px}
+.flinks a:focus-visible{outline:2px solid var(--onor);outline-offset:2px}
+.foot .fine{position:relative;z-index:1;margin-top:clamp(44px,6vw,72px);padding-top:18px;border-top:1.5px solid rgba(29,17,8,.18);font-size:14px;opacity:.82;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr}}
+</style>
+<footer class="foot" id="contact">
+  <div class="wrap fgrid">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Happy to walk you through the code, or talk about a role or a project.</p>
+      <a class="mailbig" href="mailto:areeshalam2@gmail.com">areeshalam2@gmail.com</a>
+    </div>
+    <nav class="flinks" aria-label="Find me elsewhere">
+      <a href="https://www.linkedin.com/in/areeshalam21" target="_blank" rel="noopener noreferrer"><b>LinkedIn</b><span>in/areeshalam21 &#8599;</span></a>
+      <a href="https://github.com/areeshalam" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span>areeshalam &#8599;</span></a>
+      <a href="https://www.npmjs.com/~areeshalam" target="_blank" rel="noopener noreferrer"><b>Packages</b><span>npm &#8599;</span></a>
+      <a href="#posts"><b>Posts</b><span>Talks and writing &#8594;</span></a>
+      <a class="resume" href="Areesh-Alam-Resume.pdf" target="_blank" rel="noopener" hidden><b>Resume</b><span>PDF &#8599;</span></a>
+    </nav>
+  </div>
+  <div class="wrap"><div class="fine"><span>Areesh Alam, software engineer</span><span>Sydney, 2026</span></div></div>
+</footer>
+
+<script>
+{
+  const views = ['home','begenone','neurotec','posts','about','certificates'];
+  const titles = { home:'Areesh Alam, software engineer', begenone:'BEGENONE case study, Areesh Alam', neurotec:'Neurotec case study, Areesh Alam', posts:'Posts, Areesh Alam', about:'About Areesh Alam', certificates:'Course certificates, Areesh Alam' };
+  let current = null;
+  const setView = v => {
+    document.querySelectorAll('.view').forEach(el => { el.hidden = el.dataset.view !== v; });
+    document.querySelectorAll('.nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    document.title = titles[v]; current = v;
+  };
+  const show = () => {
+    const h = location.hash.slice(1);
+    if (!h || views.includes(h)) { setView(h || 'home'); window.scrollTo(0,0); return; }
+    const el = document.getElementById(h);
+    if (el) { const v = el.closest('.view'); if (v && v.dataset.view !== current) setView(v.dataset.view); requestAnimationFrame(() => el.scrollIntoView()); }
+  };
+  addEventListener('hashchange', show);
+  show();
+
+  const root = document.documentElement;
+  document.getElementById('theme').addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('aa-theme', next); } catch (e) {}
+  });
+
+  if (/github\.io$/.test(location.hostname)) document.querySelectorAll('.resume').forEach(a => { a.hidden = false; });
+
+  document.querySelectorAll('[data-tabs]').forEach(list => {
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const pick = t => tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); } });
+    });
+  });
+
+  document.querySelectorAll('[data-car]').forEach(car => {
+    const track = car.querySelector('.track'), slides = [...track.children], prev = car.querySelector('.prev'), next = car.querySelector('.next');
+    const idx = () => { let best = 0, d = Infinity; slides.forEach((s, i) => { const x = Math.abs(s.offsetLeft - track.offsetLeft - track.scrollLeft); if (x < d) { d = x; best = i; } }); return best; };
+    const go = i => { const s = slides[Math.max(0, Math.min(slides.length - 1, i))]; track.scrollTo({ left: s.offsetLeft - track.offsetLeft, behavior: 'smooth' }); };
+    const upd = () => { const i = idx(); prev.disabled = i === 0; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
+    prev.addEventListener('click', () => go(idx() - 1));
+    next.addEventListener('click', () => go(idx() + 1));
+    track.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+    car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(idx() + 1); if (e.key === 'ArrowLeft') go(idx() - 1); });
+    upd();
+  });
+
+  const flts = [...document.querySelectorAll('.flt')];
+  flts.forEach(b => b.addEventListener('click', () => {
+    flts.forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.cgrp').forEach(g => { g.hidden = b.dataset.g !== 'all' && g.dataset.g !== b.dataset.g; });
+  }));
+
+  const lb = document.getElementById('lb'), lbi = document.getElementById('lbi'), lbc = document.getElementById('lbc');
+  document.querySelectorAll('.thumb').forEach(b => b.addEventListener('click', () => {
+    lbi.src = b.dataset.full; lbi.alt = b.dataset.alt; lbc.textContent = b.dataset.alt;
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open','');
+  }));
+  document.getElementById('lbx').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+}
+</script>
+</body>
+</html>
