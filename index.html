@@ -450,7 +450,7 @@ figcaption{font-size:14px;color:var(--mute);padding:10px 4px 0}
         <article class="slide"><small>2 of 3</small><h3>Local setups lie</h3><p>The monorepo worked on my machine and broke in Expo's cloud builds. Publishing the packages to npm fixed it. <a href="https://medium.com/code-sense/how-i-finally-got-a-react-native-monorepo-working-with-turbo-pnpm-and-an-expo-shell-after-c8afd85522ea" target="_blank" rel="noopener noreferrer">The write-up &#8599;</a></p></article>
         <article class="slide"><small>3 of 3</small><h3>Write the system down</h3><p>Diagrams and articles kept three people and many services on the same page.</p></article>
       </div>
-      <div class="carnav"><button type="button" class="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
+      <div class="carnav"><button type="button" class="cprev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="cnext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
     </div>
     <a class="vid lc" href="https://www.youtube.com/watch?v=Qs0ZcxZO3F0" target="_blank" rel="noopener noreferrer" style="margin-top:22px">
       <img src="img/yt-begenone.jpg" alt="Thumbnail of the Introducing BEGENONE video" width="420" height="236">
@@ -819,7 +819,7 @@ dialog#lb::backdrop{background:rgba(10,7,5,.86)}
   });
 
   document.querySelectorAll('[data-car]').forEach(car => {
-    const track = car.querySelector('.track'), slides = [...track.children], prev = car.querySelector('.prev'), next = car.querySelector('.next');
+    const track = car.querySelector('.track'), slides = [...track.children], prev = car.querySelector('.cprev'), next = car.querySelector('.cnext');
     const pos = s => s.offsetLeft - slides[0].offsetLeft;
     const idx = () => { let best = 0, d = Infinity; slides.forEach((s, i) => { const x = Math.abs(pos(s) - track.scrollLeft); if (x < d) { d = x; best = i; } }); return best; };
     const go = i => { const s = slides[Math.max(0, Math.min(slides.length - 1, i))]; track.scrollTo({ left: pos(s), behavior: 'smooth' }); };
