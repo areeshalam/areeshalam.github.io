@@ -317,7 +317,9 @@ figcaption{font-size:14px;color:var(--mute);padding:10px 4px 0}
 .slide h3{font-size:21px;margin-bottom:8px}
 .slide p{margin:0;color:var(--mute)}
 .carnav{display:flex;gap:8px;align-items:center;margin-top:14px}
-.carnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font-size:18px;cursor:pointer}
+.carnav button{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.carnav button:hover:not(:disabled){border-color:var(--acc)}
+.carnav svg{width:20px;height:20px;display:block}
 .carnav button:disabled{opacity:.35;cursor:default}
 .carnav span{font-size:14px;color:var(--mute);margin-left:6px}
 .vid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center;padding:14px}
@@ -448,7 +450,7 @@ figcaption{font-size:14px;color:var(--mute);padding:10px 4px 0}
         <article class="slide"><small>2 of 3</small><h3>Local setups lie</h3><p>The monorepo worked on my machine and broke in Expo's cloud builds. Publishing the packages to npm fixed it. <a href="https://medium.com/code-sense/how-i-finally-got-a-react-native-monorepo-working-with-turbo-pnpm-and-an-expo-shell-after-c8afd85522ea" target="_blank" rel="noopener noreferrer">The write-up &#8599;</a></p></article>
         <article class="slide"><small>3 of 3</small><h3>Write the system down</h3><p>Diagrams and articles kept three people and many services on the same page.</p></article>
       </div>
-      <div class="carnav"><button type="button" class="prev" aria-label="Previous">&#8592;</button><button type="button" class="next" aria-label="Next">&#8594;</button></div>
+      <div class="carnav"><button type="button" class="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
     </div>
     <a class="vid lc" href="https://www.youtube.com/watch?v=Qs0ZcxZO3F0" target="_blank" rel="noopener noreferrer" style="margin-top:22px">
       <img src="img/yt-begenone.jpg" alt="Thumbnail of the Introducing BEGENONE video" width="420" height="236">
@@ -818,13 +820,20 @@ dialog#lb::backdrop{background:rgba(10,7,5,.86)}
 
   document.querySelectorAll('[data-car]').forEach(car => {
     const track = car.querySelector('.track'), slides = [...track.children], prev = car.querySelector('.prev'), next = car.querySelector('.next');
-    const idx = () => { let best = 0, d = Infinity; slides.forEach((s, i) => { const x = Math.abs(s.offsetLeft - track.offsetLeft - track.scrollLeft); if (x < d) { d = x; best = i; } }); return best; };
-    const go = i => { const s = slides[Math.max(0, Math.min(slides.length - 1, i))]; track.scrollTo({ left: s.offsetLeft - track.offsetLeft, behavior: 'smooth' }); };
-    const upd = () => { const i = idx(); prev.disabled = i === 0; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
+    const pos = s => s.offsetLeft - slides[0].offsetLeft;
+    const idx = () => { let best = 0, d = Infinity; slides.forEach((s, i) => { const x = Math.abs(pos(s) - track.scrollLeft); if (x < d) { d = x; best = i; } }); return best; };
+    const go = i => { const s = slides[Math.max(0, Math.min(slides.length - 1, i))]; track.scrollTo({ left: pos(s), behavior: 'smooth' }); };
+    const upd = () => {
+      if (!track.clientWidth) return;
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
     prev.addEventListener('click', () => go(idx() - 1));
     next.addEventListener('click', () => go(idx() + 1));
     track.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
     car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(idx() + 1); if (e.key === 'ArrowLeft') go(idx() - 1); });
+    if ('ResizeObserver' in window) new ResizeObserver(upd).observe(track);
+    addEventListener('hashchange', () => requestAnimationFrame(upd));
     upd();
   });
 
